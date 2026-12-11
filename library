@@ -1,0 +1,31 @@
+import numpy as np
+
+cities = np.array(["City A", "City B", "City C", "City D"])
+
+# Each row is a city; each column is a day.
+temperatures = np.array([
+    [32.5, 34.0, 31.8],
+    [28.0, 30.5, 29.2],
+    [35.1, 33.7, 36.0],
+    [31.2, 32.4, 30.8],
+])
+
+print("Temperatures (°C):")
+for city, temps in zip(cities, temperatures):
+    print(f"{city}: {temps}")
+
+city_averages = np.round(np.mean(temperatures, axis=1), 2)
+print("\nAverage temperature for each city (°C):")
+for city, average in zip(cities, city_averages):
+    print(f"{city}: {average}")
+
+daily_maximums = np.max(temperatures, axis=0)
+print("\nMaximum temperature each day (°C):", daily_maximums)
+
+lowest_temperature = np.min(temperatures)
+print("\nLowest temperature overall (°C):", lowest_temperature)
+
+hot_every_day = np.all(temperatures > 30, axis=1)
+print("\nCities above 30°C on all three days:")
+for city, temps in zip(cities[hot_every_day], temperatures[hot_every_day]):
+    print(f"{city}: {temps}")
