@@ -1,0 +1,20 @@
+import numpy as np
+
+# Grayscale pixel values range from 0 to 255.
+image = np.array([
+    [0, 64, 128],
+    [192, 255, 32],
+    [100, 150, 200]
+], dtype=np.uint8)
+
+print("Original image:")
+print(image)
+
+negative_image = 255 - image
+
+print("\nNegative image:")
+print(negative_image)
+
+print("\nMaximum pixel value in original image:", np.max(image))
+print("Minimum pixel value in original image:", np.min(image))
+print("Average pixel intensity of negative image:", np.mean(negative_image))
